@@ -3,6 +3,8 @@
   <xacro:include filename="$(find curiousrobot_description)/urdf/curiousrobot_properties.urdf.xacro"/>
   <xacro:include filename="$(find curiousrobot_description)/urdf/mech/base.urdf.xacro"/>
   <xacro:include filename="$(find curiousrobot_description)/urdf/mech/wheel.urdf.xacro"/>
+  <xacro:include filename="$(find curiousrobot_description)/urdf/mech/plate.urdf.xacro"/>
+  <xacro:include filename="$(find curiousrobot_description)/urdf/mech/post.urdf.xacro"/>
 
   <xacro:curiousrobot_base
     length="${base_length}" width="${base_width}" height="${base_height}"
@@ -21,6 +23,51 @@
   <xacro:curiousrobot_wheel side="rear_right" radius="${wheel_radius}" width="${wheel_width}"
     pos_x="-${wheel_pos_x}" pos_y="-${wheel_pos_y}" pos_z="${wheel_pos_z}"
     mass="${wheel_mass}" mesh_file="${wheel_mesh_file}"/>
+
+  <xacro:curiousrobot_plate name="middle_plate_link" parent="base_link"
+    length="${base_length}" width="${base_width}" height="${middle_plate_height}"
+    z="${base_height / 2.0 + middle_plate_gap + middle_plate_height / 2.0}"
+    mass="0.50"/>
+  <xacro:curiousrobot_plate name="lidar_plate_link" parent="middle_plate_link"
+    length="${lidar_plate_length}" width="${lidar_plate_width}" height="${lidar_plate_height}"
+    z="${middle_plate_height / 2.0 + lidar_plate_gap + lidar_plate_height / 2.0}"
+    mass="0.35"/>
+
+  <!-- Four 5 mm posts between the bottom and middle plates. -->
+  <xacro:curiousrobot_post name="post_bm_fl" parent="base_link"
+    x="${bottom_middle_post_x}" y="${bottom_middle_post_y}"
+    z="${base_height / 2.0 + middle_plate_gap / 2.0}"
+    length="${middle_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_bm_fr" parent="base_link"
+    x="${bottom_middle_post_x}" y="-${bottom_middle_post_y}"
+    z="${base_height / 2.0 + middle_plate_gap / 2.0}"
+    length="${middle_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_bm_rl" parent="base_link"
+    x="-${bottom_middle_post_x}" y="${bottom_middle_post_y}"
+    z="${base_height / 2.0 + middle_plate_gap / 2.0}"
+    length="${middle_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_bm_rr" parent="base_link"
+    x="-${bottom_middle_post_x}" y="-${bottom_middle_post_y}"
+    z="${base_height / 2.0 + middle_plate_gap / 2.0}"
+    length="${middle_plate_gap}" radius="${post_radius}" mass="0.05"/>
+
+  <!-- Four 5 mm posts between the middle and lidar plates. -->
+  <xacro:curiousrobot_post name="post_ml_fl" parent="middle_plate_link"
+    x="${middle_lidar_post_x}" y="${middle_lidar_post_y}"
+    z="${middle_plate_height / 2.0 + lidar_plate_gap / 2.0}"
+    length="${lidar_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_ml_fr" parent="middle_plate_link"
+    x="${middle_lidar_post_x}" y="-${middle_lidar_post_y}"
+    z="${middle_plate_height / 2.0 + lidar_plate_gap / 2.0}"
+    length="${lidar_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_ml_rl" parent="middle_plate_link"
+    x="-${middle_lidar_post_x}" y="${middle_lidar_post_y}"
+    z="${middle_plate_height / 2.0 + lidar_plate_gap / 2.0}"
+    length="${lidar_plate_gap}" radius="${post_radius}" mass="0.05"/>
+  <xacro:curiousrobot_post name="post_ml_rr" parent="middle_plate_link"
+    x="-${middle_lidar_post_x}" y="-${middle_lidar_post_y}"
+    z="${middle_plate_height / 2.0 + lidar_plate_gap / 2.0}"
+    length="${lidar_plate_gap}" radius="${post_radius}" mass="0.05"/>
 
   <link name="imu_link"/>
   <joint name="imu_to_base_link" type="fixed">

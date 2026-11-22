@@ -1,4 +1,4 @@
-"""STL-06N via vendor ldlidar; mounting values are provisional."""
+"""STL-06N via vendor ldlidar; lidar z is relative to base_link."""
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -10,7 +10,7 @@ def generate_launch_description():
     config = PathJoinSubstitution([FindPackageShare('stm32_robot_bringup'), 'config', 'lidar.yaml'])
     args = [DeclareLaunchArgument('port', default_value='/dev/stl06n'),
             DeclareLaunchArgument('config', default_value=config)]
-    for key, value in [('x','0.0'), ('y','0.0'), ('z','0.10'),
+    for key, value in [('x','0.0'), ('y','0.0'), ('z','0.179'),
                        ('roll','0.0'), ('pitch','0.0'), ('yaw','0.0')]:
         args.append(DeclareLaunchArgument(key, default_value=value,
                                          description='Measured pose relative to base_link'))

@@ -7,19 +7,36 @@
   <!-- User measured both axle distance and track as 185 mm. -->
   <xacro:property name="wheelbase" value="0.185"/>
   <xacro:property name="wheel_pos_x" value="${wheelbase / 2.0}"/>
-  <!-- Body dimensions, masses and wheel width remain provisional. -->
-  <xacro:property name="base_length" value="0.300"/>
-  <xacro:property name="base_width" value="0.140"/>
-  <xacro:property name="base_height" value="0.100"/>
+  <!-- base_link is the center of the 4 mm bottom plate, 69 mm above ground. -->
+  <xacro:property name="base_link_z" value="0.069"/>
+  <!-- Base plate measured from the supplied drawing: 260 mm x 158 mm. -->
+  <xacro:property name="base_length" value="0.260"/>
+  <xacro:property name="base_width" value="0.158"/>
+  <!-- Three plates: 4 mm bottom, 4 mm middle, 3 mm lidar plate. -->
+  <xacro:property name="base_height" value="0.004"/>
+  <xacro:property name="middle_plate_height" value="0.004"/>
+  <xacro:property name="lidar_plate_height" value="0.003"/>
+  <xacro:property name="lidar_plate_length" value="0.100"/>
+  <xacro:property name="lidar_plate_width" value="0.100"/>
+  <xacro:property name="middle_plate_gap" value="0.070"/>
+  <xacro:property name="lidar_plate_gap" value="0.100"/>
+  <!-- All posts are 15 mm in from the corresponding plate edges. -->
+  <xacro:property name="post_radius" value="0.0025"/>
+  <!-- Bottom/middle plates are 260 x 158 mm. -->
+  <xacro:property name="bottom_middle_post_x" value="0.115"/>
+  <xacro:property name="bottom_middle_post_y" value="0.064"/>
+  <!-- The lidar plate is 100 x 100 mm. -->
+  <xacro:property name="middle_lidar_post_x" value="0.035"/>
+  <xacro:property name="middle_lidar_post_y" value="0.035"/>
   <xacro:property name="base_mass" value="5.0"/>
-  <xacro:property name="wheel_width" value="0.030"/>
+  <xacro:property name="wheel_width" value="0.027"/>
   <xacro:property name="wheel_mass" value="0.25"/>
-  <xacro:property name="wheel_pos_z" value="${-wheel_radius}"/>
+  <xacro:property name="wheel_pos_z" value="${wheel_radius - base_link_z}"/>
   <xacro:property name="base_mesh_file" value=""/>
   <xacro:property name="wheel_mesh_file" value=""/>
   <xacro:property name="imu_rpy" value="0 0 0"/>
   <!-- Provisional IMU pose; measure on the real robot. -->
-  <xacro:property name="imu_pos_x" value="0.0"/>
+  <xacro:property name="imu_pos_x" value="0.040"/>
   <xacro:property name="imu_pos_y" value="0.0"/>
-  <xacro:property name="imu_pos_z" value="0.050"/>
+  <xacro:property name="imu_pos_z" value="${0.142 - base_link_z}"/>
 </robot>
