@@ -7,7 +7,11 @@
 
 ![CuriousRobot 实车](docs/media/curiousrobot_real_robot.jpg)
 
-建模过程视频（4 倍速）：[curiousrobot_modeling_4x.mp4](docs/media/curiousrobot_modeling_4x.mp4)
+建模过程预览（4 倍速，截取 10 秒）：
+
+![CuriousRobot 建模与建图预览](docs/media/curiousrobot_mapping_preview.gif)
+
+完整视频：[curiousrobot_modeling_4x.mp4](docs/media/curiousrobot_modeling_4x.mp4)
 ## 包与职责
 
 | 包 | 功能 |
