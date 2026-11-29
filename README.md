@@ -1,17 +1,11 @@
 # CuriousRobot 上位机（Ubuntu 24.04 / ROS 2 Jazzy）
 
-工作空间：`/home/zhangkaiqi/work/curiousrobot`。
-参考项目：`/home/zhangkaiqi/work/linorobot2`，不需要同时启动或 source 参考工作空间。
-
 ## 项目实物与建模记录
 
 ![CuriousRobot 实车](docs/media/curiousrobot_real_robot.jpg)
 
-建模过程预览（4 倍速，截取 10 秒）：
-
 ![CuriousRobot 建模与建图预览](docs/media/curiousrobot_mapping_preview.gif)
 
-完整视频：[curiousrobot_modeling_4x.mp4](docs/media/curiousrobot_modeling_4x.mp4)
 ## 包与职责
 
 | 包 | 功能 |
@@ -208,16 +202,3 @@ python3 tests/integration_check.py
 python3 tests/navigation_check.py
 python3 tests/launch_check.py
 ```
-
-单元测试检查协议、拆包、CRC、单位换算和速度超时。
-集成脚本使用独立 ROS 域 73/74/75、PTY、临时地图和合成激光，不打开实体串口。
-测试覆盖串口桥/EKF、通信恢复、故障停车及导航启动/规划/扫描失效。
-临时测试日志保留在 `/tmp/curiousrobot-*`；不要在域 73/74/75 上连接实车运行测试。
-
-描述模型、导航配置与 RViz 配置参考 Linorobot2，保留 LICENSE/NOTICE。
-雷达驱动来自 https://github.com/ldrobotsensor/stl-06n ，固定提交
-`b7a7d8c862355771d1a233f37e64b9afd01fd831`。
-`src/stl06n_vendor/LOCAL_CHANGES.md` 记录 Ubuntu 24.04 所需的头文件兼容修复。
-
-
-本次验证结果及未覆盖范围见 [docs/validation.md](docs/validation.md)。
