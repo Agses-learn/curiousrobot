@@ -3,6 +3,11 @@
 工作空间：`/home/zhangkaiqi/work/curiousrobot`。
 参考项目：`/home/zhangkaiqi/work/linorobot2`，不需要同时启动或 source 参考工作空间。
 
+## 项目实物与建模记录
+
+![CuriousRobot 实车](docs/media/curiousrobot_real_robot.jpg)
+
+建模过程视频（4 倍速）：[curiousrobot_modeling_4x.mp4](docs/media/curiousrobot_modeling_4x.mp4)
 ## 包与职责
 
 | 包 | 功能 |
